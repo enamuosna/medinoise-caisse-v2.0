@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.medinoise.caisse.controller.GestionProduitsController"
+            stylesheets="@../css/medinoise.css"
+            prefWidth="1000" prefHeight="680"
+            style="-fx-background-color:#F5EEE4;">
+
+    <!-- Header -->
+    <top>
+        <HBox style="-fx-background-color:#3D2010; -fx-padding:14 24;"
+              alignment="CENTER_LEFT" spacing="14">
+            <Label text="🖼" style="-fx-font-size:22px;"/>
+            <VBox>
+                <Label text="GESTION DES IMAGES PRODUITS"
+                       style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#F5C97A;"/>
+                <Label text="Associer une photo a chaque produit — stockage base de donnees"
+                       style="-fx-font-size:11px; -fx-text-fill:rgba(245,201,122,0.7);"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Tout recharger" styleClass="btn-topbar" onAction="#onRecharger"/>
+            <Button text="Fermer"         styleClass="btn-topbar-danger" onAction="#onFermer"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="0">
+
+            <!-- Liste produits (gauche) -->
+            <VBox prefWidth="360" style="-fx-background-color:white;
+                  -fx-border-color:#EDE0D0 transparent #EDE0D0 transparent;
+                  -fx-border-width:0 1 0 0;">
+
+                <HBox style="-fx-padding:10 14; -fx-background-color:#FDF6EC;" spacing="8">
+                    <TextField fx:id="tfFiltrer" promptText="Filtrer les produits..."
+                               HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                               style="-fx-background-radius:20; -fx-border-radius:20;
+                                      -fx-border-color:#D4B896; -fx-border-width:1.5;
+                                      -fx-padding:7 14; -fx-font-size:12px;"
+                               onKeyReleased="#onFiltrer"/>
+                </HBox>
+
+                <ListView fx:id="lvProduits" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color:white; -fx-border-color:transparent;"/>
+            </VBox>
+
+            <!-- Zone edition image (droite) -->
+            <VBox HBox.hgrow="ALWAYS" style="-fx-background-color:#F5EEE4; -fx-padding:24;"
+                  spacing="20" alignment="TOP_CENTER">
+
+                <!-- Produit sélectionné -->
+                <VBox fx:id="zoneEdition" visible="false" managed="false" spacing="16"
+                      alignment="CENTER">
+
+                    <!-- Info produit -->
+                    <VBox styleClass="rapport-card" spacing="6" maxWidth="600" alignment="CENTER">
+                        <Label fx:id="lblRefProduit" text=""
+                               style="-fx-font-size:11px; -fx-text-fill:#7A6255;"/>
+                        <Label fx:id="lblNomProduit" text=""
+                               style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#3D2010;"/>
+                        <Label fx:id="lblPrixProduit" text=""
+                               style="-fx-font-size:15px; -fx-text-fill:#C8522A; -fx-font-weight:bold;"/>
+                    </VBox>
+
+                    <!-- Prévisualisation image -->
+                    <VBox alignment="CENTER" spacing="10">
+                        <Label text="IMAGE ACTUELLE" style="-fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:#7A6255;"/>
+                        <StackPane style="-fx-background-color:white;
+                                         -fx-background-radius:16;
+                                         -fx-border-color:#EDE0D0;
+                                         -fx-border-radius:16;
+                                         -fx-border-width:2;
+                                         -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.1),10,0,0,2);"
+                                   minWidth="220" minHeight="220" maxWidth="280" maxHeight="280">
+                            <ImageView fx:id="ivPreview"
+                                       fitWidth="200" fitHeight="200"
+                                       preserveRatio="true" smooth="true"
+                                       StackPane.alignment="CENTER"/>
+                            <Label fx:id="lblAucuneImage" text="Aucune image"
+                                   style="-fx-font-size:14px; -fx-text-fill:#C8B09A;"
+                                   StackPane.alignment="CENTER"/>
+                        </StackPane>
+                    </VBox>
+
+                    <!-- Boutons -->
+                    <VBox spacing="10" maxWidth="320" alignment="CENTER">
+
+                        <Button text="📁  Choisir une image depuis le disque"
+                                style="-fx-background-color:#C8522A; -fx-text-fill:white;
+                                       -fx-font-size:14px; -fx-font-weight:bold;
+                                       -fx-background-radius:10; -fx-padding:12 20;
+                                       -fx-cursor:hand; -fx-pref-width:320px;"
+                                onAction="#onChoisirImage"/>
+
+                        <HBox spacing="10">
+                            <Button text="🔄  Utiliser une image par défaut"
+                                    style="-fx-background-color:#FDF6EC; -fx-text-fill:#5C3319;
+                                           -fx-font-size:12px; -fx-background-radius:8;
+                                           -fx-border-radius:8; -fx-border-color:#D4B896;
+                                           -fx-border-width:1.5; -fx-padding:9 14; -fx-cursor:hand;"
+                                    HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                    onAction="#onImageDefaut"/>
+                            <Button text="🗑  Supprimer"
+                                    style="-fx-background-color:#FFEBEE; -fx-text-fill:#C62828;
+                                           -fx-font-size:12px; -fx-background-radius:8;
+                                           -fx-border-radius:8; -fx-border-color:#EF9A9A;
+                                           -fx-border-width:1.5; -fx-padding:9 14; -fx-cursor:hand;"
+                                    onAction="#onSupprimerImage"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Formats acceptés -->
+                    <Label text="Formats acceptes: PNG, JPG, JPEG, GIF, BMP — Taille max: 2 MB"
+                           style="-fx-font-size:11px; -fx-text-fill:#AAA8A5;"/>
+
+                    <!-- Label statut upload -->
+                    <Label fx:id="lblStatutUpload" text=""
+                           style="-fx-font-size:13px; -fx-font-weight:bold; -fx-padding:8 16;
+                                  -fx-background-radius:8;"
+                           wrapText="true" maxWidth="400"/>
+
+                </VBox>
+
+                <!-- Message si rien sélectionné -->
+                <VBox fx:id="zoneVide" alignment="CENTER" spacing="12" VBox.vgrow="ALWAYS">
+                    <Label text="🖼" style="-fx-font-size:64px; -fx-opacity:0.3;"/>
+                    <Label text="Selectionnez un produit dans la liste"
+                           style="-fx-font-size:16px; -fx-text-fill:#C8B09A;"/>
+                    <Label text="pour gerer son image"
+                           style="-fx-font-size:13px; -fx-text-fill:#C8B09A;"/>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

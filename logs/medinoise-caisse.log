@@ -1,0 +1,40 @@
+2026-03-24 00:28:34 INFO  [sn.medinoise.caisse.MainApp] - Démarrage La Médinoise — Application Caisse v1.0.0
+2026-03-24 00:28:35 ERROR [s.m.caisse.config.DatabaseConfig] - Erreur initialisation pool DB: Failed to initialize pool: FATAL: authentification par mot de passe �chou�e pour l'utilisateur  � postgres �
+com.zaxxer.hikari.pool.HikariPool$PoolInitializationException: Failed to initialize pool: FATAL: authentification par mot de passe �chou�e pour l'utilisateur  � postgres �
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.throwPoolInitializationException(HikariPool.java:584)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:571)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:80)
+	at sn.medinoise.caisse/sn.medinoise.caisse.config.DatabaseConfig.initialiserPool(DatabaseConfig.java:53)
+	at sn.medinoise.caisse/sn.medinoise.caisse.config.DatabaseConfig.<clinit>(DatabaseConfig.java:25)
+	at sn.medinoise.caisse/sn.medinoise.caisse.MainApp.start(MainApp.java:28)
+	at javafx.graphics@21.0.1/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@21.0.1/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@21.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at javafx.graphics@21.0.1/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@21.0.1/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@21.0.1/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@21.0.1/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.postgresql.util.PSQLException: FATAL: authentification par mot de passe �chou�e pour l'utilisateur  � postgres �
+	at org.postgresql.jdbc@42.7.1/org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:693)
+	at org.postgresql.jdbc@42.7.1/org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:203)
+	at org.postgresql.jdbc@42.7.1/org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	at org.postgresql.jdbc@42.7.1/org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc@42.7.1/org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.jdbc@42.7.1/org.postgresql.Driver.makeConnection(Driver.java:444)
+	at org.postgresql.jdbc@42.7.1/org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461)
+	at com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550)
+	... 14 common frames omitted
+2026-03-24 00:29:42 INFO  [sn.medinoise.caisse.MainApp] - Démarrage La Médinoise — Application Caisse v1.0.0
+2026-03-24 00:29:43 INFO  [s.m.caisse.config.DatabaseConfig] - Pool HikariCP initialisé — La Médinoise DB
+2026-03-24 00:30:16 INFO  [s.m.c.controller.LoginController] - Reprise session #1 sur caisse C001
+2026-03-24 00:33:18 INFO  [s.m.c.c.GestionProduitsController] - Image produit P015 mise à jour (1740393 octets)
+2026-03-24 00:35:07 INFO  [s.m.c.controller.LoginController] - Reprise session #1 sur caisse C001
+2026-03-24 00:35:44 INFO  [s.m.caisse.config.DatabaseConfig] - Pool de connexions fermé
+2026-03-24 00:35:44 INFO  [sn.medinoise.caisse.MainApp] - Application fermée.
